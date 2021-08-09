@@ -5,7 +5,7 @@
 - https://www.miximum.fr/blog/enfin-comprendre-git/
 - https://blog.lesieur.name/comprendre-et-utiliser-git-avec-vos-projets/
 
-### cheat sheet 
+### Cheat sheet 
 - https://github.blog/2015-06-08-how-to-undo-almost-anything-with-git/
 - https://cheatography.com/samcollett/cheat-sheets/git/
 - https://training.github.com/downloads/github-git-cheat-sheet.pdf
