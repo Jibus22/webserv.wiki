@@ -1,1 +1,1 @@
-_Welcome to the webserv wiki!_
+_Welcome to the webserv wiki!_ 🤓
