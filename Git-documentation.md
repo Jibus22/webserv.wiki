@@ -1,5 +1,3 @@
-## Here is some git documentation 🔽
-
 ### Docs & tutos
 - https://git-scm.com/docs
 - https://www.miximum.fr/blog/enfin-comprendre-git/
