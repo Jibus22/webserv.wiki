@@ -9,6 +9,8 @@
 - http://fr.manpages.org/getsockopt/2
 - https://www.freebsd.org/cgi/man.cgi?query=kqueue&sektion=2
 - http://fr.manpages.org/accept/2
+- http://fr.manpages.org/recv/2
+- http://fr.manpages.org/send/2
 
 ### Not in use 🙅 
 
