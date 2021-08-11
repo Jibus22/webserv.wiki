@@ -2,10 +2,12 @@
 
 ### Ip
 - http://www.steves-internet-guide.com/tcpip-ports-sockets/
+- http://fr.manpages.org/ip/7
 
 ### Tcp
 - https://www.inetdaemon.com/tutorials/internet/tcp/3-way_handshake.shtml
 - https://medium.com/0xcode/the-tcp-handshake-protocol-9c0b54c99f1c
+- http://fr.manpages.org/tcp/7
 
 ### Http
 - https://hackernoon.com/http-made-easy-understanding-the-web-client-server-communication-yz783vg3
