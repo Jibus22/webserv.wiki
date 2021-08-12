@@ -12,7 +12,7 @@
 - https://zepel.io/blog/5-git-workflows-to-improve-development/
 - http://www.goring.org/resources/project-management.html
 - https://www.robinwieruch.de/git-team-workflow
-- 🔥 
+- 🔥 _above: naming conventions_ 🔽 
 - https://opensource.com/article/19/2/emoji-log-git-commit-messages
 - https://dev.to/couchcamote/git-branching-name-convention-cch
 - https://codingsight.com/git-branching-naming-convention-best-practices/
