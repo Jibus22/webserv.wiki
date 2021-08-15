@@ -15,3 +15,5 @@
 - https://fr.wikipedia.org/wiki/Hypertext_Transfer_Protocol
 - https://fr.wikipedia.org/wiki/Liste_des_codes_HTTP
 - http://pretty-rfc.herokuapp.com/RFC2616
+- https://www.cleantutorials.com/html/format-of-http-request-response-header-and-body-with-example
+- https://reqbin.com/Article/HttpGet
