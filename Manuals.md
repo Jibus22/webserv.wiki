@@ -17,7 +17,7 @@
 - https://manpages.debian.org/jessie/manpages-fr-dev/epoll_ctl.2.fr.html
 - https://manpages.debian.org/jessie/manpages-fr-dev/epoll_wait.2.fr.html
 
-### Not in use 🙅 
+### Not used 🙅 
 
 - https://manpages.debian.org/jessie/manpages-fr-dev/select.2.fr.html
 - https://manpages.debian.org/jessie/manpages-fr-dev/poll.2.fr.html
