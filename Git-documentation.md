@@ -36,11 +36,11 @@
 ## Reminder :electron:
 #### local git [areas] diagram 🖼️ :
 **[working_dir]**---_(git add)_--->**[index(stage)]**---_(git commit)_--->**[head]**
-#### Tips 💡
+#### 💡 Tips
 - never `git checkout <any_branch>` with uncommited files in your actual branch
 - never directly work on `develop` branch
 
-### Monitoring 📟
+### 📟  Monitoring
 ```zsh
 $ git remote -v    // tracked repositories
 $ git branch -va   // Local & remote branches
@@ -50,7 +50,7 @@ $ git reflog       // HEAD History
 $ git diff         // [staged]/[head (commited)] files differences
 $ git status       // [unstaged]/[staged] files
 ```
-### Local work 🏡
+### 🏡  Local work
 ```zsh
 $ git branch <branch_name>    // create new branch called <branch_name>
 $ git checkout <branch_name>  // jump to <branch_name>
@@ -61,12 +61,12 @@ $ git commit -m "message"     // add indexed files to head area (see diagram)
 (feature)$ git merge develop  // merge develop branch into your actual feature branch (may have conflicts to resolve)
 ```
 
-### Remote work 🌍
+### 🌍  Remote work
 ```sh
 $ git push <upstream> <branch>    // push <branch> to your remote server <upstream>. ex: 'git push origin feature'
 ```
 
-### Undo ⏰
+### ⏰  Undo
 #### Working dir area
 ```sh
 $ git clean -i                // remove untracked files with interactive mode
