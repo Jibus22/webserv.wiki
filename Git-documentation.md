@@ -1,4 +1,4 @@
-[git reminder ⏬](https://github.com/Jibus22/webserv/wiki/Git-documentation/_edit#reminder-electron)
+[git reminder ⏬](https://github.com/Jibus22/webserv/wiki/Git-documentation/#reminder-electron)
 
 ## Docs & tutos
 - https://git-scm.com/docs
