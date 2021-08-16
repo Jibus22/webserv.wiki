@@ -1,3 +1,3 @@
 _Welcome to the webserv wiki!_ 🤓
 
-[git reminder 💡](https://github.com/Jibus22/webserv/wiki/Git-documentation#reminder-electron)
+[git reminder 💡](https://github.com/Jibus22/webserv/wiki/Git-documentation/#electron-reminder)
