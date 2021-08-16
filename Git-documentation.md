@@ -1,4 +1,4 @@
-[git reminder ⏬](https://github.com/Jibus22/webserv/wiki/Git-documentation#reminder-electron)
+[git reminder ⏬](https://github.com/Jibus22/webserv/wiki/Git-documentation/#electron-reminder)
 
 ## Docs & tutos
 - https://git-scm.com/docs
@@ -33,8 +33,8 @@
 - `✅test`: Adding new test or making changes to existing test
 - `👓chore`: A code change that external user won't see (eg: change to .gitignore file or .prettierrc file)
 
-## Reminder :electron:
-#### local git [areas] diagram 🖼️ :
+## :electron: Reminder
+#### 🖼️ local git [areas] diagram:
 **[working_dir]**---_(git add)_--->**[index(stage)]**---_(git commit)_--->**[head]**
 #### 💡 Tips
 - never `git checkout <any_branch>` with uncommited files in your actual branch
