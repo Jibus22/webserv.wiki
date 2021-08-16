@@ -1,4 +1,4 @@
-## Curently in use ✅ 
+## Curently used ✅ 
 
 - http://fr.manpages.org/socket/7
 - http://fr.manpages.org/socket/2
