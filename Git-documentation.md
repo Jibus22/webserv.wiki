@@ -66,7 +66,7 @@ $ git commit -m "message"     # add indexed files to head area (see diagram)
 (feature)$ git merge develop  # merge develop branch into your actual feature branch (may have conflicts to resolve)
 ```
 
-### 🌍  Remote work
+### ☁️ Remote work
 ```sh
 $ git push <upstream> <branch> # push <branch> to your remote server <upstream>. ex: 'git push origin feature'
 $ git pull <upstream>          # repatriate and integrate <upstream> data in your current branch. ex: 'git pull origin'
