@@ -34,11 +34,13 @@
 - `👓chore`: A code change that external user won't see (eg: change to .gitignore file or .prettierrc file)
 
 ## :electron: Reminder
-#### 🖼️ local git [areas] diagram:
-**[working_dir]**---_(git add)_--->**[index(stage)]**---_(git commit)_--->**[head]**
+#### 🖼️ local git [areas]:
+**[working_dir]**------_(git add)_------>**[index(stage)]**---------_(git commit)_--------->**[head]**\
+**[working_dir]**<-----_(git reset)_------**[index(stage)]**<--_(git reset --soft HEAD~1)_---**[head]**
 #### 💡 Tips
 - never `git checkout <any_branch>` with uncommited files in your actual branch
 - never directly work on `develop` branch
+- never `git pull` with uncommited files in your actual branch
 
 ### 📟  Monitoring
 ```zsh
@@ -63,22 +65,26 @@ $ git commit -m "message"     # add indexed files to head area (see diagram)
 
 ### 🌍  Remote work
 ```sh
-$ git push <upstream> <branch>    # push <branch> to your remote server <upstream>. ex: 'git push origin feature'
+$ git push <upstream> <branch> # push <branch> to your remote server <upstream>. ex: 'git push origin feature'
+$ git pull <upstream>          # repatriate and integrate <upstream> data in your current branch. ex: 'git pull origin'
 ```
 
 ### ⏰  Undo
 #### Working dir area
 ```sh
-$ git clean -i                # remove untracked files with interactive mode
-$ git checkout -- <file>      # restore <file> to last index or head state (works only with tracked file)
+$ git clean -i             # remove untracked files with interactive mode
+$ git checkout -- <file>   # restore <file> to last index or head state (works only with tracked file)
 ```
 #### Index area
 ```sh
-$ git reset                   # moves back files from index area to working directory area (undo git add)
-$ git reset <file>            # same as above, but only with <file>
+$ git reset                # moves back files from index area to working directory area (undo git add)
+$ git reset <file>         # same as above, but only with <file>
 ```
 #### Head area
 ```sh
-$ git revert HEAD             # creates a new commit based on HEAD~1
-$ git reset --hard HEAD~1     # cancel & delete your last commit, going back to HEAD~1 state
+$ git reset --soft HEAD~1  # cancel & delete your last commit, going back to HEAD~1 state with your index area as before this last commit
+$ git reset --hard HEAD~1  # cancel & delete your last commit & last index area, going back to HEAD~1 state.
+$ git revert HEAD          # creates a new commit based on HEAD~1
+
+$ git merge --abort        # abort the current conflict resolution process, and try to reconstruct the pre-merge state (work both within local merge or within remote merge)
 ```
