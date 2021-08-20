@@ -45,12 +45,12 @@ DELETE /file.html HTTP/1.1
     * 202 (Accepted) : si l'action est en passe de réussir mais pas encore confirmé
     * 203 (No Content) : si 'action est confirmé et aucune infos supplémentaires n'est a fournir
     * 200 (OK) : si l'action est confirmé et que le message de réponse inclut une représentation décrivant le statut
-> HTTP/1.1 200 OK
+`HTTP/1.1 200 OK
 Date: Wed, 21 Oct 2015 07:28:00 GMT
 
 <html>
   <body>
     <h1>File deleted.</h1>
   </body>
-</html>
+</html>`
  
