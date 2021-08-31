@@ -13,19 +13,21 @@ https://stuff.mit.edu/afs/sipb/machine/anxiety-closet/apachessl/apache_1.3.27/ht
 
 ## 📝 Notes
 
-The server communicates with the script in two ways :
+The **server** communicates with the **script** in two ways :
 1. Environment variables
 2. STDIN/STDOUT
 
-Most of important HTTP headers for the called script are set in an environment of _meta-variables_ by the server. The rest, like the body, is sent to STDIN so the script process can read it with fd0.
+Most of important HTTP headers for the called script are set in an environment of _meta-variables_ by the server. The rest, like the body, is sent to **STDIN** so the script process can read it with fd0.
+
+The whole response from the **CGI** is sent to **STDOUT** so the server has to retrieve HTTP header, plus the optionnal body, from it.
 
 Here is a list of which has to be implemented :
 
 | Meta-Variable      | Data origin   | Notes                                      |
-| ------------------ |:-------------:| :------------------------------------------|
+| ------------------ |:-------------:| ------------------------------------------|
 | CONTENT_LENGHT     | Request   | The server MUST set this meta-variable if and only if the request is accompanied by a message body entity. The CONTENT_LENGTH value must reflect the length of the message-body |
 | CONTENT_TYPE       | Request   | The server MUST set this meta-variable if an HTTP Content-Type field is present in the client request header. |
-| GATEWAY_INTERFACE  | Static    | It MUST be set to the dialect of CGI being used by the server to communicate with the script. |
+| GATEWAY_INTERFACE  | Static    | It MUST be set to the dialect of CGI being used by the server to communicate with the script. Example: CGI/1.1 |
 | PATH_INFO          | Config    | Contains the additional path information as sent by the web browser. Example: /wizard. Path to the cgi |
 | QUERY_STRING       | Request   | When information is sent using a method of GET, this variable contains the information in a query that follows the "?". The string is coded in the standard URL format of changing spaces to "+" and encoding special characters with "%xx" hexadecimal encoding. The CGI program must decode this information. |
 | REQUEST_METHOD     | Request   | Contains the method (as specified with the METHOD attribute in an HTML form) that is used to send the request. Example: GET |
