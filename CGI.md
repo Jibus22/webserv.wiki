@@ -2,14 +2,16 @@ _In computing, Common Gateway Interface (CGI) is an interface specification that
 
 ## 📖 Documentation
 https://en.wikipedia.org/wiki/Common_Gateway_Interface \
-https://datatracker.ietf.org/doc/html/rfc3875 \
+⭐ https://datatracker.ietf.org/doc/html/rfc3875 \
 http://www.wijata.com/cgi/cgispec.html#4.0 \
 https://www.ibm.com/docs/en/i/7.3?topic=information-environment-variables \
+⭐ https://www.jmarshall.com/easy/cgi/cgi_footnotes.html#otherenv \
 https://computer.howstuffworks.com/cgi.htm \
 https://www.tutorialspoint.com/python/python_cgi_programming.htm \
 https://perso.liris.cnrs.fr/lionel.medini/enseignement/M1IF03/Tutoriels/Tutoriel_CGI_SSI.pdf \
 https://docs.python.org/3/library/cgi.html \
-https://stuff.mit.edu/afs/sipb/machine/anxiety-closet/apachessl/apache_1.3.27/htdocs/manual/cgi_path.html.fr
+https://stuff.mit.edu/afs/sipb/machine/anxiety-closet/apachessl/apache_1.3.27/htdocs/manual/cgi_path.html.fr \
+http://www.cgi101.com/book/ch3/text.html
 
 ## 📝 Notes
 
@@ -28,12 +30,24 @@ Here is a list of which has to be implemented :
 | CONTENT_LENGHT     | Request   | The server MUST set this meta-variable if and only if the request is accompanied by a message body entity. The CONTENT_LENGTH value must reflect the length of the message-body |
 | CONTENT_TYPE       | Request   | The server MUST set this meta-variable if an HTTP Content-Type field is present in the client request header. |
 | GATEWAY_INTERFACE  | Static    | It MUST be set to the dialect of CGI being used by the server to communicate with the script. Example: CGI/1.1 |
-| PATH_INFO          | Config    | Contains the additional path information as sent by the web browser. Example: /wizard. Path to the cgi |
+| PATH_INFO          | Config    | Extra "path" information. It's possible to pass extra info to your script in the URL, after the filename of the CGI script. For example, calling the URL `http://www.myhost.com/mypath/myscript.cgi/path/info/here` will set PATH_INFO to "/path/info/here". Commonly used for path-like data, but you can use it for anything. |
 | QUERY_STRING       | Request   | When information is sent using a method of GET, this variable contains the information in a query that follows the "?". The string is coded in the standard URL format of changing spaces to "+" and encoding special characters with "%xx" hexadecimal encoding. The CGI program must decode this information. |
 | REQUEST_METHOD     | Request   | Contains the method (as specified with the METHOD attribute in an HTML form) that is used to send the request. Example: GET |
 | REMOTE_ADDR        | Core      | Contains the IP address of the remote host (web browser) that is making the request, if available. _Coming from accept()_ - Example: 10.10.2.3 |
-| SCRIPT_NAME        | Core      | A virtual path to the program being run. Use this for self-referring URLs Example: /cgi-bin/hello.pgm |
+| SCRIPT_NAME        | Core      | The path part of the URL that points to the script being executed. It should include the leading slash. Example: /cgi-bin/hello.pgm |
 | SERVER_NAME        | Conf/Core | Contains the server host name or IP address of the server. Example: 10.9.8.7 |
 | SERVER_PORT        | Core      | Contains the port number to which the client request was sent. |
 | SERVER_PROTOCOL    | Static    | HTTP/1.1 |
 | SERVER_SOFTWARE    | Static    | Webserv |
+
+### script-URI / meta-variables mapping
+| a | \<scheme\> | "://" | \<server-name\> | ":" | \<server-port\> | \<script-path\> | \<extra-path\> | "?" | \<query-string\> |
+|---|-----------|-------|-----------------|-----|-----------------|-----------------|----------------|-----|------------------|
+| b | \<SERVER_PROTOCOL\> | "://" | \<SERVER_NAME\> | ":" | \<SERVER_PORT\> | \<SCRIPT_NAME\> | \<PATH_INFO\> | "?" | \<QUERY_STRING\> |
+| c | \<http\> | "://" | \<website.org\> | ":" | \<80\> | \</cgi-bin/search.cgi\> | \<\> | "?" | \<searchTerm=HTML\> |
+| c | \<http\> | "://" | \<website.org\> | ":" | \<80\> | \</web\> | \<\> | "?" | \<q=test\> |
+| c | \<http\> | "://" | \<website.org\> | ":" | \<80\> | \</mypath/myscript.cgi\> | \</path/info/here\> | "?" | \<v=4hD5kl2n0\> |
+
+*a: [script-URI](https://datatracker.ietf.org/doc/html/rfc3875#section-3.3)* \
+*b: corresponding meta-variable* \
+*c: examples*
