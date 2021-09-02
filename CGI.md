@@ -25,6 +25,7 @@ The whole response from the **CGI** is sent to **STDOUT** so the server has to r
 
 Here is a list of which has to be implemented :
 
+### Meta-Variables table
 | Meta-Variable      | Data origin   | Notes                                      |
 | ------------------ |:-------------:| ------------------------------------------|
 | CONTENT_LENGHT     | Request   | The server MUST set this meta-variable if and only if the request is accompanied by a message body entity. The CONTENT_LENGTH value must reflect the length of the message-body |
