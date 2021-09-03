@@ -11,7 +11,8 @@ https://www.tutorialspoint.com/python/python_cgi_programming.htm \
 https://perso.liris.cnrs.fr/lionel.medini/enseignement/M1IF03/Tutoriels/Tutoriel_CGI_SSI.pdf \
 https://docs.python.org/3/library/cgi.html \
 https://stuff.mit.edu/afs/sipb/machine/anxiety-closet/apachessl/apache_1.3.27/htdocs/manual/cgi_path.html.fr \
-http://www.cgi101.com/book/ch3/text.html
+http://www.cgi101.com/book/ch3/text.html \
+👍 https://help.superhosting.bg/en/cgi-common-gateway-interface-fastcgi.html
 
 ## 📝 Notes
 
@@ -52,3 +53,9 @@ Here is a list of which has to be implemented :
 *a: [script-URI](https://datatracker.ietf.org/doc/html/rfc3875#section-3.3)* \
 *b: corresponding meta-variable* \
 *c: examples*
+
+
+CGI is an executable script or binary which uses meta-variables & stdin to interpret or/and process data. For example if the **REQUEST_METHOD** is `GET`, it would retrieve targeted data from a database. Else if it would be `POST` it could write processed query string into a database. \
+Each request to a cgi starts the binary then ends it whereas fastCGI is a server with its program 'always' running. \
+**Nginx** solely handles fastCGI and we can configure it to connect with, for example, the fastCGI php-fpm server for each '.php' match. \
+Our **webserv** program only handles CGI and has to execute any script when it matches with the configured mapping. As we don't handle regex, we can't make any match with 'all .php' in a location block to call the matching script. Nevertheless we can choose to indicate the path to a cgi for its matching file extension, like this : `cgi_ext .php /var/www/webiste/cgi-bin/php.cgi`
