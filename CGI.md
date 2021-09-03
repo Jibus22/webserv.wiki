@@ -54,8 +54,31 @@ Here is a list of which has to be implemented :
 *b: corresponding meta-variable* \
 *c: examples*
 
-
+### CGI & fastCGI
 CGI is an executable script or binary which uses meta-variables & stdin to interpret or/and process data. For example if the **REQUEST_METHOD** is `GET`, it would retrieve targeted data from a database. Else if it would be `POST` it could write processed query string into a database. \
 Each request to a cgi starts the binary then ends it whereas fastCGI is a server with its program 'always' running. \
 **Nginx** solely handles fastCGI and we can configure it to connect with, for example, the fastCGI php-fpm server for each '.php' match. \
 Our **webserv** program only handles CGI and has to execute any script when it matches with the configured mapping. As we don't handle regex, we can't make any match with 'all .php' in a location block to call the matching script. Nevertheless we can choose to indicate the path to a cgi for its matching file extension, like this : `cgi_ext .php /var/www/webiste/cgi-bin/php.cgi`
+
+### Some examples
+With this given configuration :
+```
+server {
+  listen 0.0.0.0:8080;
+  server_name website;
+
+  location / {
+    root /var/www/website;
+    cgi_ext  .php /var/www/website/cgi-bin/php.cgi;
+  }
+
+  location /foo {
+    root /var/www/website/users/;
+    cgi_ext  .php /var/www/website/cgi-bin/phpfoo.cgi;
+  }
+}
+```
+Let's say we have the folowing URL: `http://website.org:8080/foo/test.php/path/info?query=string` \
+And so this http target : `/foo/test.php/path/info?query=string`. \
+**PATH_INFO** should be : `/var/www/website/users/path/info` if subject asks it to be absolute path & to be given as first argument ? \
+**SCRIPT_NAME** could be : `/foo/test.php` or `/var/www/website/cgi-bin/test.php` ? Perhaps 1st solution ...
