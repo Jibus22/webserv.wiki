@@ -32,11 +32,12 @@ Here is a list of which has to be implemented :
 | CONTENT_LENGHT     | Request   | The server MUST set this meta-variable if and only if the request is accompanied by a message body entity. The CONTENT_LENGTH value must reflect the length of the message-body |
 | CONTENT_TYPE       | Request   | The server MUST set this meta-variable if an HTTP Content-Type field is present in the client request header. |
 | GATEWAY_INTERFACE  | Static    | It MUST be set to the dialect of CGI being used by the server to communicate with the script. Example: CGI/1.1 |
-| PATH_INFO          | Config    | Extra "path" information. It's possible to pass extra info to your script in the URL, after the filename of the CGI script. For example, calling the URL `http://www.myhost.com/mypath/myscript.cgi/path/info/here` will set PATH_INFO to "/path/info/here". Commonly used for path-like data, but you can use it for anything. |
+| PATH_INFO          | Request   | Extra "path" information. It's possible to pass extra info to your script in the URL, after the filename of the CGI script. For example, calling the URL `http://www.myhost.com/mypath/myscript.cgi/path/info/here` will set PATH_INFO to "/path/info/here". Commonly used for path-like data, but you can use it for anything. |
+| PATH_TRANSLATED    | Req/Conf  | The PATH_TRANSLATED variable is derived by taking the PATH_INFO value, parsing it as a local URI in its own right, and performing any virtual-to-physical translation appropriate to map it onto the server's document repository structure. More info here: [rfc3876](https://datatracker.ietf.org/doc/html/rfc3875#section-4.1.6) |
 | QUERY_STRING       | Request   | When information is sent using a method of GET, this variable contains the information in a query that follows the "?". The string is coded in the standard URL format of changing spaces to "+" and encoding special characters with "%xx" hexadecimal encoding. The CGI program must decode this information. |
 | REQUEST_METHOD     | Request   | Contains the method (as specified with the METHOD attribute in an HTML form) that is used to send the request. Example: GET |
 | REMOTE_ADDR        | Core      | Contains the IP address of the remote host (web browser) that is making the request, if available. _Coming from accept()_ - Example: 10.10.2.3 |
-| SCRIPT_NAME        | Core      | The path part of the URL that points to the script being executed. It should include the leading slash. Example: /cgi-bin/hello.pgm |
+| SCRIPT_NAME        | Request   | The path part of the URL that points to the script being executed. It should include the leading slash. Example: /cgi-bin/hello.pgm |
 | SERVER_NAME        | Conf/Core | Contains the server host name or IP address of the server. Example: 10.9.8.7 |
 | SERVER_PORT        | Core      | Contains the port number to which the client request was sent. |
 | SERVER_PROTOCOL    | Static    | HTTP/1.1 |
@@ -78,7 +79,11 @@ server {
   }
 }
 ```
-Let's say we have the folowing URL: `http://website.org:8080/foo/test.php/path/info?query=string` \
-And so this http target : `/foo/test.php/path/info?query=string`. \
-**PATH_INFO** should be : `/var/www/website/users/path/info` if subject asks it to be absolute path & to be given as first argument ? \
+Let's say we have the folowing URL: `http://website.org:8080/foo/test.php/this%2eis%2epath%3binfo?query=string` \
+And so this http target : `/foo/test.php/this%2eis%2epath%3binfo?query=string`. \
+**PATH_INFO** is : `/this.is.the.path;info` \
+An internal URI is constructed from the scheme, server location and the \
+*URL-encoded PATH_INFO*: `http://website.org:8080/this%2eis%2epath%3binfo?query=string` \
+This would then be translated to a location in the server's document repository, perhaps a filesystem path something like this ▶️ \
+**PATH_TRANSLATED** is : `/var/www/website/users/this.is.the.path;info` \
 **SCRIPT_NAME** could be : `/foo/test.php` or `/var/www/website/cgi-bin/test.php` ? Perhaps 1st solution ...
