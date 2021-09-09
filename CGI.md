@@ -16,13 +16,13 @@ http://www.cgi101.com/book/ch3/text.html \
 
 ## 📝 Notes
 
-The **server** communicates with the **script** in two ways :
+The **server** communicates with the **CGI script** in two ways :
 1. Environment variables
 2. STDIN/STDOUT
 
 Most of important HTTP headers for the called script are set in an environment of _meta-variables_ by the server. The rest, like the body, is sent to **STDIN** so the script process can read it with fd0.
 
-The whole response from the **CGI** is sent to **STDOUT** so the server has to retrieve HTTP header, plus the optionnal body, from it.
+The whole response from the **CGI script** is sent to **STDOUT** so the server has to retrieve HTTP header, plus the optionnal body, from it.
 
 Here is a list of which has to be implemented :
 
@@ -56,10 +56,11 @@ Here is a list of which has to be implemented :
 *c: examples*
 
 ### CGI & fastCGI
-CGI is an executable script or binary which uses meta-variables & stdin to interpret or/and process data. For example if the **REQUEST_METHOD** is `GET`, it would retrieve targeted data from a database. Else if it would be `POST` it could write processed query string into a database. \
-Each request to a cgi starts the binary then ends it whereas fastCGI is a server with its program 'always' running. \
-**Nginx** solely handles fastCGI and we can configure it to connect with, for example, the fastCGI php-fpm server for each '.php' match. \
-Our **webserv** program only handles CGI and has to execute any script when it matches with the configured mapping. As we don't handle regex, we can't make any match with 'all .php' in a location block to call the matching script. Nevertheless we can choose to indicate the path to a cgi for its matching file extension, like this : `cgi_ext .php /var/www/webiste/cgi-bin/php.cgi`
+A CGI script is either script or binary which uses CGI meta-variables & stdin to interpret or/and process data in HTTP way. For example if the **REQUEST_METHOD** is `GET`, it would retrieve targeted data from a database or write to it. It would be same with `POST` except the query string would be into the body, as the URI query-string is limited to 1024 bytes. \
+Each request to a **CGI script** starts the executable then ends it whereas **fastCGI** is a server with its program 'always' running. \
+**Nginx** natively handles **fastCGI** and we can configure it to connect with, for example, the **fastCGI** php-fpm server for each '.php' match. \
+Our **webserv** program only handles **CGI** and has to execute any script which matches with the declared CGI file extension. Syntax looks like this : `cgi_ext .php /usr/local/bin/php-cgi`, `cgi_ext .py /usr/bin/python` or even `cgi_ext .pl /usr/bin/perl` . \
+`cgi_ext` directive make the file extension match with its executable launcher absolute path, so that there is no need to shebang the script nor `chmod +x file.py` it.
 
 ### Some examples
 With this given configuration :
@@ -70,20 +71,48 @@ server {
 
   location / {
     root /var/www/website;
-    cgi_ext  .php /var/www/website/cgi-bin/php.cgi;
+    cgi_ext  .py /usr/bin/python;
   }
 
   location /foo {
     root /var/www/website/users/;
-    cgi_ext  .php /var/www/website/cgi-bin/phpfoo.cgi;
+    cgi_ext  .php /usr/local/bin/php-cgi;
   }
 }
 ```
 Let's say we have the folowing URL: `http://website.org:8080/foo/test.php/this%2eis%2epath%3binfo?query=string` \
-And so this http target : `/foo/test.php/this%2eis%2epath%3binfo?query=string`. \
-**PATH_INFO** is : `/this.is.the.path;info` \
+And so this http target : `/foo/test.php/this%2eis%2epath%3binfo?query=string`.
+- **PATH_INFO** is : `/this.is.the.path;info`
+
 An internal URI is constructed from the scheme, server location and the \
 *URL-encoded PATH_INFO*: `http://website.org:8080/this%2eis%2epath%3binfo?query=string` \
-This would then be translated to a location in the server's document repository, perhaps a filesystem path something like this ▶️ \
-**PATH_TRANSLATED** is : `/var/www/website/users/this.is.the.path;info` \
-**SCRIPT_NAME** could be : `/foo/test.php` or `/var/www/website/cgi-bin/test.php` ? Perhaps 1st solution ...
+This would then be translated to a location in the server's document repository, perhaps a filesystem path something like this ▶️
+- **PATH_TRANSLATED** is : `/var/www/website/this.is.the.path;info`
+
+However, if **PATH_INFO** were `/foo/path/info`, then **PATH_TRANSLATED** would be mapped in this case to `/var/www/website/users/path/info`
+- **SCRIPT_NAME** could be : `/foo/test.php` or `/var/www/website/cgi-bin/test.php` ? Perhaps 1st solution ...
+
+# ⚙️ Execution
+
+When webserv has to run a python, perl or php script, a call to its according external process is made with `execve()`, with the file being executed as argument and **CGI meta-variables** as environment. Then a communication throught 2 pipes (full-duplex) has to be established between the parent process (webserv) and the child one (CGI script). As `execve()` kills its calling process, it has to be called in a child. As the **CGI script** read **stdin** and write to **stdout**, these file descriptors must be hijacked to our pipes. \
+Therefore the execution line looks like this: `pipe()` - `fork()` - `dup2()` - `execve()`
+
+## 📖 Documentation
+
+https://linux.die.net/man/2/dup2 \
+https://www.man7.org/linux/man-pages/man2/execve.2.html \
+http://tzimmermann.org/2017/08/17/file-descriptors-during-fork-and-exec/ \
+http://tzimmermann.org/2017/09/01/the-internals-of-unix-pipes-and-fifos/ \
+http://www.rozmichelle.com/pipes-forks-dups/
+
+## 📝 Notes
+
+- One important thing about `fork()`:
+  - it copies all parent data to another memory map (this is why forking can be heavy). File descriptors & filedes tables are also copied, referencing to the same file description. In that way, if the child read 5 first bytes of an open file then the parent read 5 bytes after that, the parent would have read the 5 last bytes, not the 5 same bytes as the child. In the other hand if the parent closes its file descriptor, it won't be closed in the child process. To resume: the child get its own *copy* of parent file descriptors, which point to the *same* file description.
+
+- One important thing about `execve()`:
+  - The callee process replaces the caller process. We can imagine that nothing connects them together as the caller process is exited. But the nice thing is that the file descriptors remains. In other words, they are inherited by the callee process. Thus, if 10 fildes are opened into the caller process before calling the callee, this process will inherit of these. When it is not wanted it is called *file descriptor leaking*. To avoid this, the *O_CLOEXEC* is here to make them automatically closed at any `exec*()` call. But in our case this behaviour is our chance to communicate with it, as the callee will have inherited file descriptor we want it to inherit, I name : the *pipe()d* and *dup()ed* file descriptors.
+
+- How to *hijack* the **CGI script** i/o :
+  - `dup2()` help us here. We have this prototype : `int dup2(int oldfd, int newfd);`. This is FD duplication. Here, `newfd` will be a *copy* of `oldfd`, as they will both point to the same *file description*. So if one of them is closed, the file description (& the corresponding file buffer) will remains as there will still be an open FD pointing to it. An important behaviour to know about this function is if `newfd` exist (already points to an existing file description), it will be closed before being duplicated from `oldfd`. \
+So, before calling the **CGI script**, we can close **stdin** & **stdout** and make those one (0 & 1) point to the file descriptions we want, in other word make **fd0** & **fd1** be respectively a *copy* of our *parent-to->child* pipe **fd-write-end** *AND* our *child-to->parent* pipe **fd-read-end**. Thus, the commands would look like this: `dup2(prt_to_chd[1], STDIN)`, `dup2(chd_to_prt[0], STDOUT)`
