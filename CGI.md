@@ -99,6 +99,8 @@ Therefore the execution line looks like this: `pipe()` - `fork()` - `dup2()` - `
 
 ## 📖 Documentation
 
+http://www.man-linux-magique.net/man2/fork.html \
+http://pwet.fr/man/linux/appels_systemes/pipe/ \
 https://linux.die.net/man/2/dup2 \
 https://www.man7.org/linux/man-pages/man2/execve.2.html \
 http://tzimmermann.org/2017/08/17/file-descriptors-during-fork-and-exec/ \
