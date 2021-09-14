@@ -101,9 +101,11 @@ Therefore the execution line looks like this: `pipe()` - `fork()` - `dup2()` - `
 
 http://www.man-linux-magique.net/man2/fork.html \
 http://pwet.fr/man/linux/appels_systemes/pipe/ \
+http://www.man-linux-magique.net/man7/pipe.html \
 http://www.man-linux-magique.net/man2/dup2.html \
 https://www.man7.org/linux/man-pages/man2/execve.2.html \
 http://www.man-linux-magique.net/man2/wait.html \
+http://www.man-linux-magique.net/man2/waitpid.html \
 http://tzimmermann.org/2017/08/17/file-descriptors-during-fork-and-exec/ \
 http://tzimmermann.org/2017/09/01/the-internals-of-unix-pipes-and-fifos/ \
 http://www.rozmichelle.com/pipes-forks-dups/
