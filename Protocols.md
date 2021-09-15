@@ -15,6 +15,7 @@ https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview \
 https://fr.wikipedia.org/wiki/Hypertext_Transfer_Protocol \
 https://fr.wikipedia.org/wiki/Liste_des_codes_HTTP \
 ⭐ https://datatracker.ietf.org/doc/html/rfc7230 \
+⭐ https://datatracker.ietf.org/doc/html/rfc7231 \
 https://www.cleantutorials.com/html/format-of-http-request-response-header-and-body-with-example \
 https://reqbin.com/Article/HttpGet \
 ⭐ https://www3.ntu.edu.sg/home/ehchua/programming/webprogramming/HTTP_Basics.html
