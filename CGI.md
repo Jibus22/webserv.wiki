@@ -127,6 +127,8 @@ So, before calling the **CGI script**, we can close **stdin** & **stdout** and m
 
 _A script MUST always provide a non-empty response_
 
+## 📝 Notes
+
 The response comprises a message-header and a message-body, separated by a blank line. The message-header contains one or more header fields. The body may be NULL. \
 The script MUST return one of either a document response, a local redirect response or a client redirect (with optional document) response.
 
