@@ -120,4 +120,23 @@ http://www.rozmichelle.com/pipes-forks-dups/
 
 - How to *hijack* the **CGI script** i/o :
   - `dup2()` help us here. We have this prototype : `int dup2(int oldfd, int newfd);`. This is FD duplication. Here, `newfd` will be a *copy* of `oldfd`, as they will both point to the same *file description*. So if one of them is closed, the file description (& the corresponding file buffer) will remains as there will still be an open FD pointing to it. An important behaviour to know about this function is if `newfd` exist (already points to an existing file description), it will be closed before being duplicated from `oldfd`. \
-So, before calling the **CGI script**, we can close **stdin** & **stdout** and make those one (0 & 1) point to the file descriptions we want, in other word make **fd0** & **fd1** be respectively a *copy* of our *parent-to->child* pipe **fd-write-end** *AND* our *child-to->parent* pipe **fd-read-end**. Thus, the commands would look like this: `dup2(prt_to_chd[1], STDIN)`, `dup2(chd_to_prt[0], STDOUT)`
+So, before calling the **CGI script**, we can close **stdin** & **stdout** and make those one (0 & 1) point to the file descriptions we want, in other word make **fd0** & **fd1** be respectively a *copy* of our *parent-to->child* pipe **fd-write-end** *AND* our *child-to->parent* pipe **fd-read-end**. Thus, the commands would look like this: `dup2(prt_to_chd[1], STDIN)`, `dup2(chd_to_prt[0], STDOUT)`o
+
+
+# 📩 CGI [Response](https://datatracker.ietf.org/doc/html/rfc3875#section-6.2)
+
+_A script MUST always provide a non-empty response_
+
+The response comprises a message-header and a message-body, separated by a blank line. The message-header contains one or more header fields. The body may be NULL. \
+The script MUST return one of either a document response, a local redirect response or a client redirect (with optional document) response.
+
+1. **document response**
+ - The **CGI script** can return a document to the user in a document response, with an optional error code indicating the success status of the response. \
+The script MUST return a `Content-Type` header field. \
+A Status header field is optional, and status **200 'OK'** is assumed (added by the server) if it is omitted.
+2. **local redirect response**
+ - The **CGI script** can return a **URI path and query-string ('local-pathquery')** for a _local resource_ in a `Location` [header field](https://datatracker.ietf.org/doc/html/rfc3875#section-6.3.2). This indicates to the server that it should **reprocess** the request using the path specified. The script MUST NOT return any other header fields or a message-body.
+3. **client redirect response**
+ - The **CGI script** can return an _**absolute** URI path_ in a `Location` [header field](https://datatracker.ietf.org/doc/html/rfc3875#section-6.3.2), to indicate to the client that it should **reprocess** the request using the URI specified. The script MUST not provide any other header fields.
+4. **client redirect response with document**
+ - Same as **3** but with an attached document and the _Status header field_ MUST be supplied and MUST contain a status value of **302 'Found'**
